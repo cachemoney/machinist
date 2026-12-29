@@ -17,6 +17,12 @@ fork and manual dispatch was the only way to run CI.
   homelab runs, not one the fork never ships to.
 - ci.yml is fork-divergent. On syncs where upstream edits it, resolve toward the fork shape:
   `workflow_dispatch` present, no `macos` job.
+- The fork's Actions set is deliberately small: `ci.yml` and `legacy-pg-compat.yml` run here.
+  The upstream delivery workflows stay disabled at the repository level — `deploy-gke` (fires
+  on every completed main CI run toward a GKE the fork never uses), `pages` (publishes the
+  marketing site), `release` (tag-triggered) disabled manually, and `nightly` fork-disabled —
+  rather than edited in the tree, so upstream changes to them merge cleanly and remain inert.
+  Re-enable only by amending this ADR.
 - Upstream's WORKFLOW.md keeps listing macOS as required; the fork's deviation lives here and
   in the sync runbook, not in a rewritten WORKFLOW.md (same pattern as ADR 0002's squash
   deviation).
