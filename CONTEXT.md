@@ -23,7 +23,7 @@ One coding agent's command line in machinist's harness registry (agy, claude, co
 **Avoid:** agent, runner, model
 
 ## Deploy
-The deliberate act of advancing the homelab's machinist to a chosen fork commit. Never an automatic consequence of a sync.
+Advancing the homelab's machinist to a fork `main` commit that has passed the verification gate. The deliberate act is the merge: a gated sync landing on fork `main` is absorbed by the homelab's Daily Update Channel within a day. Never triggered from inside the fork.
 
 **Avoid:** rollout, release, auto-deploy
 
