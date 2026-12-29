@@ -1,4 +1,4 @@
-// Package harness runs a coding agent, such as Claude Code, Codex, Pi or agy, inside
+// Package harness runs a coding agent, such as Claude Code, Codex, Pi, OpenCode or agy, inside
 // a step. Each harness builds the agent's command and turns its machine
 // output into lines a person can follow while a run is going: one line per
 // message or action, and a summary at the end. Any line a harness does not
@@ -53,6 +53,8 @@ type Request struct {
 	Prompt string
 	// Model is the model to ask for. Empty means the harness's default.
 	Model string
+	// CodexWorkspaceWrite opts into the native Codex sandbox, with no approvals.
+	CodexWorkspaceWrite bool
 }
 
 // Harness is one coding agent's command line.
