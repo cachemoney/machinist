@@ -18,6 +18,7 @@ tracks the gated fork `main` via its Daily Update Channel (homelab ADR 0015).
 | Syncs land as merge commits (never squash/rebase) through the full gate | [ADR 0002](../adr/0002-upstream-syncs-land-as-merge-commits.md) |
 | dist is regenerated from merged src, never hand-merged | [ADR 0003](../adr/0003-dist-is-regenerated-never-merged.md) |
 | Deploys are deliberate at the fork-main gate; the homelab channel tracks gated commits | [ADR 0004](../adr/0004-deploys-are-deliberate.md) |
+| The fork's CI verifies Linux; the macOS job stays upstream-only | [ADR 0005](../adr/0005-fork-ci-verifies-linux.md) |
 
 ## The sync runbook
 
@@ -35,8 +36,8 @@ tracks the gated fork `main` via its Daily Update Channel (homelab ADR 0015).
    the harness/factory overlap (harness registry, factory agent validation, shared test files),
    per the code-review skill + PRINCIPLES/SECURITY, no author context. Fix confirmed P1/P2 and
    re-run `just check`.
-6. **PR**: push the branch; PR with a Conventional Commit title. Required checks: Linux, macOS,
-   PostgreSQL 16, check.
+6. **PR**: push the branch; PR with a Conventional Commit title. Required checks: Linux,
+   PostgreSQL 16, check — the fork's ci.yml has no `macos` job (ADR 0005).
 7. **Merge as a merge commit**: `gh pr merge <n> --merge --match-head-commit <reviewed-sha>` —
    `--merge`, not `--squash` (ADR 0002 is the documented deviation from the squash rule).
 8. **Parent workspace**: push the submodule, then commit and push the parent pin bump.
@@ -50,6 +51,8 @@ tracks the gated fork `main` via its Daily Update Channel (homelab ADR 0015).
   — merged tests must compile and pass.
 - `ARCHITECTURE.md` was edited by both sides; read the merged result for coherence.
 - Toolchain: `.mise.toml` pins Go 1.26.6, identical to upstream `go.mod` — verified aligned.
+- `.github/workflows/ci.yml` is fork-divergent: `workflow_dispatch` trigger, no `macos` job
+  (ADR 0005). Resolve upstream edits toward the fork shape.
 
 ## Deployment tail (the channel follows the gate)
 
